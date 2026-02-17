@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poemas para Val</title>
+    <link rel="stylesheet" href="poemas.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="poemas.html" class="active">Poemas</a></li>
+            <li><a href="futuro.html">Futuro</a></li>
+        </ul>
+    </nav>
+
+    <div id="space-container">
+        <div id="rain-canvas"></div>
+        
+        <main class="poemas-wrapper">
+            <h1 class="title">Mis versos para ti</h1>
+
+            <article class="poema-card">
+                <img src="miradora.jpeg" alt="Val" class="val-photo">
+                <div class="text-content">
+                    <p>"Me basta un mensaje de texto para que el pulso se me acelere y pierda el ritmo, porque escucharte, aunque sea en el silencio de las letras, es el deleite más grande que mi día conoce. Podríamos hablar de la nada o del universo entero, que mientras sea tu voz la que guíe el camino, yo no querría estar en ningún otro lugar.<br>
+                
+                   </p>
+                </div>
+            </article>
+
+            <article class="poema-card">
+                <img src="todo.jpeg" alt="Val" class="val-photo">
+                <div class="text-content">
+                    <p>"Me imagino caminando a tu lado, sin prisas, viendo cómo los días se convierten en años mientras tus ojos siguen siendo mi única brújula. Estoy aquí para quedarme, para que sepas con hechos que mi querer no es un impulso, sino una decisión. Hoy escucho a Cuco y pienso en ti."<br> </p>
+                </div>
+            </article>
+        </main>
+    </div>
+    <div class="heart-interactivo-container" onclick="createFloatingText(event)">
+            <div class="heart-main">❤️</div>
+            <p class="heart-hint">(Haz clic en mi corazón)</p>
+        </div>
+
+    <script src="poemas.js"></script>
+
+    <audio id="background-music" loop>
+    <source src="CUCO - Amor de Siempre (Official Audio).mp3" type="audio/mpeg">
+    Tu navegador no soporta el elemento de audio.
+</audio>
+
+<div id="music-controls">
+    <button id="mute-btn">🎵</button>
+</div>
+</body>
+</html>

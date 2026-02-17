@@ -1,0 +1,241 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: #fff5f7;
+    font-family: 'Arial', sans-serif;
+    overflow-x: hidden;
+}
+
+#loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.tulip-svg {
+    width: 250px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Animación del Tallo */
+.stem {
+    fill: none;
+    stroke: #2d6a4f;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: draw 2s forwards ease-in-out;
+}
+
+/* Animación de la Hoja */
+.leaf {
+    fill: none;
+    stroke: #2d6a4f;
+    stroke-width: 3;
+    stroke-dasharray: 50;
+    stroke-dashoffset: 50;
+    animation: draw 1s forwards ease-in-out 2s;
+}
+
+/* Animación de la Flor */
+.flower {
+    opacity: 0;
+    transform-origin: 50% 55%;
+    transform: scale(0);
+    animation: bloom 2s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275) 3s;
+}
+
+/* Texto de Cumpleaños */
+#birthday-text {
+    opacity: 0;
+    margin-top: 20px;
+    color: #c9184a;
+    transform: translateY(20px);
+    animation: fadeInUp 1.5s forwards 5.5s;
+}
+
+/* Keyframes Generales */
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes bloom { to { opacity: 1; transform: scale(1); } }
+@keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+.hidden { display: none; }
+
+/* --- NAVBAR ESTILO PÍLDORA CON TALLO ORGÁNICO --- */
+.navbar {
+    background: rgba(255, 220, 220, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 15px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 77, 109, 0.2);
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.navbar a {
+    color: #ff4d6d;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 10px 30px;
+    border-radius: 50px; /* Píldora */
+    border: 2px solid #ff4d6d;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    z-index: 1;
+    display: block;
+}
+
+/* El Tallo Orgánico (Enredadera) */
+.navbar a::before {
+    content: "";
+    position: absolute;
+    bottom: -110%; /* Escondido */
+    left: 10%;
+    width: 70%;
+    height: 100%;
+    /* Dibujo de tallo curvo con CSS */
+    border-left: 3px solid #2d6a4f;
+    border-radius: 50% 0 0 50%;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: -1;
+    opacity: 0;
+}
+
+/* Las "Hojas" del tallo dentro del botón */
+.navbar a::after {
+    content: "🍃";
+    position: absolute;
+    bottom: -100%;
+    right: 20%;
+    font-size: 0.8rem;
+    transition: all 0.7s ease;
+    z-index: -1;
+    opacity: 0;
+}
+
+.navbar a:hover, .navbar a.active {
+    color: white;
+    background: #ff4d6d;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+}
+
+/* Animación de crecimiento al hacer hover */
+.navbar a:hover::before, .navbar a.active::before {
+    bottom: -10%;
+    opacity: 0.4;
+    transform: rotate(10deg);
+}
+
+.navbar a:hover::after, .navbar a.active::after {
+    bottom: 10%;
+    opacity: 0.6;
+}
+
+/* --- SECCIONES DE CONTENIDO --- */
+.page-body {
+    padding-top: 120px;
+    text-align: center;
+    color: #ff4d6d;
+}
+
+.inicio-history {
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.photo-container {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(255, 77, 109, 0.4);
+    border: 2px solid #ff4d6d;
+}
+
+.historic-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(30%);
+}
+
+.photo-caption {
+    margin-top: 15px;
+    font-style: italic;
+    color: #ff4d6d;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.timeline {
+    position: relative;
+    max-width: 600px;
+    margin: 50px auto;
+    padding-left: 40px;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 7px;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, #ff4d6d, transparent);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.8s ease-out;
+}
+
+.timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -40px;
+    top: 5px;
+    width: 16px;
+    height: 16px;
+    background: #ff4d6d;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff4d6d;
+}
+
+.timeline-content h3 {
+    color: #ff4d6d;
+    margin: 0 0 10px 0;
+    font-size: 1.5rem;
+}
+
+.timeline-content p {
+    color: #ff698c;
+    line-height: 1.6;
+    margin: 0;
+}
